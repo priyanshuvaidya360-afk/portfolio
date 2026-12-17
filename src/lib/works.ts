@@ -518,7 +518,7 @@ export const works: Work[] = [
     tag: "AI Governance",
     sub: "Self-initiated · Product Strategy",
     img: aiFastLaneImg,
-    duration: "Sep 2026",
+    duration: "Oct 2026",
     role: "Product Manager (self-initiated)",
     stack: ["Product Strategy", "AI Governance", "Metrics Design", "Public Research"],
     overview: [
