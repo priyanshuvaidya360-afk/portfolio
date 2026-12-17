@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#042f2e"/>
+      <stop offset="0.55" stop-color="#134e4a"/>
+      <stop offset="1" stop-color="#0f766e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.82" cy="0.12" r="0.6">
+      <stop offset="0" stop-color="#5eead4" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#5eead4" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="1000" fill="url(#dots)"/>
+  <rect width="1600" height="1000" fill="url(#glow)"/>
+
+  <text x="100" y="150" fill="#99f6e4" font-size="30" font-weight="600" letter-spacing="6">AI GOVERNANCE · BANKING · SEP 2026</text>
+  <text x="100" y="240" fill="#ffffff" font-size="76" font-weight="700">Approve the pattern once.</text>
+  <text x="100" y="322" fill="#ffffff" fill-opacity="0.75" font-size="56" font-weight="500">Prove the fit each time.</text>
+
+  <!-- Fast-lane flow -->
+  <g font-size="26" font-weight="600" transform="translate(0,20)">
+    <g transform="translate(100,370)">
+      <rect width="250" height="120" rx="22" fill="#ffffff" fill-opacity="0.1" stroke="#99f6e4" stroke-opacity="0.4"/>
+      <text x="125" y="54" text-anchor="middle" fill="#fff">Submit</text>
+      <text x="125" y="88" text-anchor="middle" fill="#99f6e4" font-size="20" font-weight="400">pick a pattern</text>
+    </g>
+    <g transform="translate(410,370)">
+      <rect width="250" height="120" rx="22" fill="#ffffff" fill-opacity="0.1" stroke="#99f6e4" stroke-opacity="0.4"/>
+      <text x="125" y="54" text-anchor="middle" fill="#fff">Limits check</text>
+      <text x="125" y="88" text-anchor="middle" fill="#99f6e4" font-size="20" font-weight="400">unsure → full review</text>
+    </g>
+    <g transform="translate(720,370)">
+      <rect width="250" height="120" rx="22" fill="#ffffff" fill-opacity="0.1" stroke="#99f6e4" stroke-opacity="0.4"/>
+      <text x="125" y="54" text-anchor="middle" fill="#fff">Test pack</text>
+      <text x="125" y="88" text-anchor="middle" fill="#99f6e4" font-size="20" font-weight="400">on team's documents</text>
+    </g>
+    <g transform="translate(1030,370)">
+      <rect width="250" height="120" rx="22" fill="#5eead4" stroke="#ffffff" stroke-opacity="0.8" stroke-width="2"/>
+      <text x="125" y="54" text-anchor="middle" fill="#042f2e">Sign-off</text>
+      <text x="125" y="88" text-anchor="middle" fill="#134e4a" font-size="20" font-weight="500">named validator</text>
+    </g>
+    <g transform="translate(1340,370)">
+      <rect width="160" height="120" rx="22" fill="#ffffff" fill-opacity="0.1" stroke="#99f6e4" stroke-opacity="0.4"/>
+      <text x="80" y="54" text-anchor="middle" fill="#fff">Live</text>
+      <text x="80" y="88" text-anchor="middle" fill="#99f6e4" font-size="20" font-weight="400">monitored</text>
+    </g>
+    <g stroke="#99f6e4" stroke-width="3" fill="none" stroke-opacity="0.8">
+      <path d="M355 430h50M665 430h50M975 430h50M1285 430h50"/>
+    </g>
+  </g>
+
+  <!-- Test pack card -->
+  <g transform="translate(100,560)">
+    <rect width="860" height="360" rx="28" fill="#ffffff"/>
+    <text x="40" y="62" fill="#0f766e" font-size="22" font-weight="700" letter-spacing="3">POLICY Q&amp;A PATTERN · TEST PACK</text>
+
+    <g transform="translate(40,96)">
+      <rect width="780" height="64" rx="16" fill="#f0fdfa"/>
+      <text x="24" y="41" fill="#042f2e" font-size="23" font-weight="500">Answers supported by cited document</text>
+      <text x="610" y="41" text-anchor="end" fill="#0f766e" font-size="21" font-weight="700">≥95%</text>
+      <rect x="640" y="14" width="116" height="36" rx="18" fill="#0d9488"/>
+      <text x="698" y="39" text-anchor="middle" fill="#fff" font-size="19" font-weight="700">PASS</text>
+    </g>
+    <g transform="translate(40,172)">
+      <rect width="780" height="64" rx="16" fill="#f0fdfa"/>
+      <text x="24" y="41" fill="#042f2e" font-size="23" font-weight="500">Says “I don't know” when it should</text>
+      <text x="610" y="41" text-anchor="end" fill="#0f766e" font-size="21" font-weight="700">≥90%</text>
+      <rect x="640" y="14" width="116" height="36" rx="18" fill="#0d9488"/>
+      <text x="698" y="39" text-anchor="middle" fill="#fff" font-size="19" font-weight="700">PASS</text>
+    </g>
+    <g transform="translate(40,248)">
+      <rect width="780" height="64" rx="16" fill="#f0fdfa"/>
+      <text x="24" y="41" fill="#042f2e" font-size="23" font-weight="500">Prompt attacks exposing restricted content</text>
+      <text x="610" y="41" text-anchor="end" fill="#0f766e" font-size="21" font-weight="700">0 / 50</text>
+      <rect x="640" y="14" width="116" height="36" rx="18" fill="#0d9488"/>
+      <text x="698" y="39" text-anchor="middle" fill="#fff" font-size="19" font-weight="700">PASS</text>
+    </g>
+  </g>
+
+  <!-- Impact card -->
+  <g transform="translate(1010,560)">
+    <rect width="490" height="360" rx="28" fill="#ffffff" fill-opacity="0.12" stroke="#99f6e4" stroke-opacity="0.5"/>
+    <text x="40" y="62" fill="#99f6e4" font-size="22" font-weight="700" letter-spacing="3">BASE CASE · MODELLED</text>
+    <text x="40" y="180" fill="#ffffff" font-size="120" font-weight="700">18%</text>
+    <text x="40" y="226" fill="#ccfbf1" font-size="24" font-weight="500">fewer validation hours / yr</text>
+    <rect x="40" y="262" width="410" height="1.5" fill="#99f6e4" fill-opacity="0.4"/>
+    <text x="40" y="310" fill="#ffffff" font-size="26" font-weight="700">720 hrs</text>
+    <text x="160" y="310" fill="#ccfbf1" font-size="22">saved · 2 checks, 1 sign-off</text>
+  </g>
+</svg>

@@ -240,6 +240,25 @@ function buildSections(w: Work): Block[] {
           </ol>
         )}
         {sec.table && <DataTable table={sec.table} />}
+        {sec.links && sec.links.length > 0 && (
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {sec.links.map((l, j) => (
+              <li key={j}>
+                <a
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="lift flex h-full items-start justify-between gap-4 rounded-2xl border border-line bg-surface px-4 py-3 text-[15px] transition-colors hover:border-brand"
+                >
+                  <span>{l.label}</span>
+                  <span aria-hidden className="text-brand-ink">
+                    ↗
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
         {sec.quote && (
           <blockquote className="border-l-2 border-brand py-1 pl-6">
             <p className="prose-measure serif-accent text-[clamp(22px,2vw,30px)] leading-[1.3] text-ink">

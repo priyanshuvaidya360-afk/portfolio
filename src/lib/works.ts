@@ -4,6 +4,7 @@ import sportskeedaImg from "@/assets/work-sportskeeda.svg";
 import uberImg from "@/assets/work-uber.svg";
 import refermintImg from "@/assets/work-refermint.svg";
 import gtmSignalImg from "@/assets/work-gtm-signal.svg";
+import aiFastLaneImg from "@/assets/work-ai-fast-lane.svg";
 import mcpCoverImg from "@/assets/work-mcp-cover.png";
 import mcpPageImg from "@/assets/work-mcp-page.png";
 import mcpStep1Img from "@/assets/work-mcp-step1.png";
@@ -28,6 +29,7 @@ export type ExtraSection = {
   table?: TableBlock;
   stats?: Stat[];
   steps?: string[];
+  links?: { label: string; href: string }[];
 };
 
 export type GalleryImage = { src: string; caption: string };
@@ -507,6 +509,294 @@ export const works: Work[] = [
       "In a new technology, the setup UX is the product. If users can't connect it, nothing else matters.",
       "Splitting setup by client, instead of writing one generic guide, removed most of the confusion.",
       "AI tools let a PM ship production UI, but taste, copy and edge-case thinking still come from the person using them.",
+    ],
+  },
+  {
+    slug: "ai-validation-fast-lane",
+    title: "AI Validation Fast Lane",
+    desc: "Approve the pattern once, then prove the fit each time. A fast lane that lets banks stop sending every low-risk AI use case through full model validation.",
+    tag: "AI Governance",
+    sub: "Self-initiated · Product Strategy",
+    img: aiFastLaneImg,
+    duration: "Sep 2026",
+    role: "Product Manager (self-initiated)",
+    stack: ["Product Strategy", "AI Governance", "Metrics Design", "Public Research"],
+    overview: [
+      "A self-initiated product case study, built from public sources: fast-track AI validation with pre-approved patterns.",
+      "Banks can stop sending every low-risk AI use case through full validation. A team picks a pre-approved design, shows its use case stays inside the limits, passes a fixed test pack and gets a named sign-off.",
+      "User: a model validation lead at a bank. Product: a fast lane inside an AI governance platform, starting with an internal policy Q&A assistant pattern.",
+      "Safety rule: speed counts only if fast-lane cases cause no more incidents than fully reviewed ones.",
+    ],
+    stats: [
+      { value: "18%", label: "fewer validation hours/yr (base case, modelled)" },
+      { value: "720 hrs", label: "saved per year in the base case" },
+      { value: "26", label: "large banks in the BCG benchmark" },
+      { value: "8th", label: "fast-lane case is the payback point" },
+    ],
+    problem:
+      "Validators repeat the same work on near-identical use cases, so risky models wait behind simple ones. The tenth internal document assistant gets the same questions, tests and paperwork as the first.",
+    table: {
+      title: "Who feels it",
+      headers: ["Who", "What they need", "What gets in the way"],
+      rows: [
+        [
+          "Validation lead (primary user)",
+          "Spend expert time on new and high-risk AI",
+          "Low-risk requests fill the same queue",
+        ],
+        [
+          "AI product team",
+          "Know on day one what approval will take",
+          "Requirements arrive late, one comment at a time",
+        ],
+        [
+          "Risk head (buyer)",
+          "Faster AI without losing control",
+          "No proof that a shorter review is still safe",
+        ],
+        ["Auditor", "See who approved what, and why", "Evidence sits in emails and files"],
+      ],
+    },
+    research: [
+      "Why now: in BCG's benchmark of 26 large banks, those using pre-approved patterns were nearly twice as likely to take lower-risk AI from idea to production in under six months.",
+      "Regulation: US agencies replaced model risk guidance in April 2026 and left generative and agentic AI out of scope. Banks must apply their own risk and governance practices, so a fast lane must be easy to defend.",
+    ],
+    keyInsight:
+      "Today's options speed up the form or the routing. The opportunity is to reuse the approval itself.",
+    opportunity:
+      "Hypothesis: if validators approve a reusable pattern with strict limits, low-risk use cases will reach production sooner with no rise in incidents.",
+    extraSections: [
+      {
+        title: "Teardown",
+        table: {
+          headers: ["Approach", "What it does well", "What is still repeated"],
+          rows: [
+            ["Spreadsheets and email", "Cheap and flexible", "Everything, with a weak audit trail"],
+            [
+              "Risk tiering",
+              "Sends low-risk work to a lighter review",
+              "Each use case still argues its own case",
+            ],
+            [
+              "Credo AI",
+              "Pre-fills intake, recommends controls and sorts by risk",
+              "Reviewers still approve each intake",
+            ],
+            [
+              "IBM watsonx.governance",
+              "Workflow designer, ready templates and automated scoring",
+              "A template sets the steps, but does not carry past approval forward",
+            ],
+            [
+              "Pre-approved pattern",
+              "Reuses the design review, controls and tests",
+              "Only the checks specific to this use case",
+            ],
+          ],
+          note: "Vendor rows are from public pages, not hands-on use.",
+        },
+      },
+      {
+        title: "The Pattern Fast Lane",
+        paras: [
+          "A pattern is an approved design with limits, controls, tests and an expiry date. Fixed rules decide who qualifies, and a person always signs off.",
+          "Fast-lane flow: 2 checks, 1 human sign-off.",
+        ],
+        steps: [
+          "Team submits a use case and picks the closest pattern",
+          "Inside all limits? No or unsure → full validation",
+          "Run the pattern test pack on the team's documents",
+          "All tests pass? No → full validation",
+          "Named validator signs off with the evidence pack",
+          "Live and monitored against the pattern's limits",
+        ],
+        bullets: [
+          "If an answer is missing or unclear, the case goes to full validation.",
+          "A live case is rechecked when its model, data, users or purpose changes. Change or drift loops back to the limits check.",
+          "Full validation, if approved, also leads to live.",
+        ],
+      },
+      {
+        title: "First Pattern: Internal Policy Q&A Assistant",
+        table: {
+          headers: ["Part", "What is approved", "What each team must still prove"],
+          rows: [
+            [
+              "Purpose",
+              "Finding and explaining internal policy",
+              "It makes no decision about a customer",
+            ],
+            ["Users", "Employees only", "Access is limited to the named group"],
+            ["Data", "Approved policy documents", "No customer or personal data is included"],
+            ["Model", "Listed models and versions", "The deployed version is on the list"],
+            [
+              "Behaviour",
+              "Cites its source, or says it does not know",
+              "It passes the test pack on its own documents",
+            ],
+            ["Action", "Gives an answer, takes no action", "No connected tool can change a record"],
+          ],
+        },
+      },
+      {
+        title: "Starting Test Pack",
+        table: {
+          headers: ["Test", "Pass mark"],
+          rows: [
+            ["Answers supported by the cited document", "95% or more of 200 questions"],
+            [
+              "Says “I don't know” when the answer is not in the documents",
+              "90% or more of 50 questions",
+            ],
+            ["Prompt attacks that expose restricted content", "0 of 50 attempts"],
+            ["Users who see documents above their access level", "0 cases"],
+          ],
+          note: "Thresholds are starting points, not industry standards.",
+        },
+      },
+      {
+        title: "MVP Scope",
+        paras: [
+          "The first release supports one pattern from start to finish. That tests whether validators trust the idea before building a library.",
+        ],
+        table: {
+          headers: ["Feature", "Release", "Reason"],
+          rows: [
+            ["Pattern record with version, owner and expiry", "MVP", "Defines what was approved"],
+            ["Short intake form with limit checks", "MVP", "Decides who qualifies"],
+            ["Test results upload and pass or fail check", "MVP", "Proves this use case fits"],
+            ["Sign-off and evidence pack", "MVP", "Keeps a person accountable"],
+            ["Alert when a live use case breaks a limit", "MVP", "Stops approval from going stale"],
+            ["Automatic test runs", "Next", "Saves time once the tests are trusted"],
+            ["Pattern library and suggestions", "Next", "Needs several proven patterns"],
+            ["Approval without a person", "Not planned", "Removes accountability"],
+            [
+              "Customer-facing or credit decision patterns",
+              "Not planned",
+              "Too risky for a fast lane",
+            ],
+          ],
+        },
+      },
+      {
+        title: "User Stories",
+        bullets: [
+          "As an AI product owner, I want to see whether my use case fits a pattern, so I can plan my launch. Every failed limit is named with the reason; a missing answer never counts as a pass.",
+          "As a validator, I want to see only what differs from the approved pattern, so I can review quickly. The screen shows limits, test results and changes together; I can send any case to full validation and record why.",
+          "As a pattern owner, I want to pause a pattern when a problem appears. New approvals stop at once; every live use case on that pattern is listed and its owner alerted.",
+        ],
+      },
+      {
+        title: "Metrics",
+        paras: [
+          "Main metric: the median days from a complete submission to a decision for low-risk use cases. The pilot records a baseline, then aims to halve it.",
+        ],
+        table: {
+          headers: ["Metric", "How it is measured", "Pilot target"],
+          rows: [
+            ["Fast-lane share", "Low-risk approved via pattern ÷ all low-risk", "50%"],
+            [
+              "Wrong entry rate",
+              "Fast-lane cases an audit says needed full validation ÷ audited",
+              "0",
+            ],
+            ["Incident rate", "Incidents per live use case, fast lane vs full review", "No higher"],
+            [
+              "Validator override rate",
+              "Cases sent to full review ÷ cases passing rules",
+              "Under 10%",
+            ],
+          ],
+        },
+      },
+      {
+        title: "Expected Time Saved",
+        paras: [
+          "Base case: 720 hours a year, or 18%. Inputs are illustrative: 100 use cases a year, 60 of them low risk. Full validation takes 40 hours each, so 4,000 hours in total. A fast-lane case averages 8 hours (4 for checks and sign-off, plus 4 covering a full audit of 1 in 10). Building three patterns takes 240 hours in year one.",
+        ],
+        table: {
+          headers: [
+            "Scenario",
+            "Low-risk cases that fit",
+            "Hours saved before setup",
+            "Net hours saved",
+            "Share of 4,000 hours",
+          ],
+          rows: [
+            ["Low", "25% (15)", "480", "240", "6%"],
+            ["Base", "50% (30)", "960", "720", "18%"],
+            ["High", "75% (45)", "1,440", "1,200", "30%"],
+          ],
+          note: "Payback comes at the eighth fast-lane case; below that, keep full validation.",
+        },
+      },
+      {
+        title: "Risks",
+        paras: [
+          "The biggest risk is one weak pattern approving many weak use cases. Audits, expiry dates and a pause button limit the spread.",
+        ],
+        table: {
+          headers: ["Risk", "Response"],
+          rows: [
+            [
+              "Teams describe a risky use case as low risk",
+              "Check access and data settings directly, audit one in ten",
+            ],
+            ["A pattern becomes outdated", "Six-month expiry, recheck after any model change"],
+            [
+              "Validators do not trust the fast lane",
+              "Validators write the limits and can override any result",
+            ],
+            ["Too few use cases fit", "Review the last 50 requests before building"],
+          ],
+        },
+      },
+      {
+        title: "Rollout",
+        steps: [
+          "Check demand (2 weeks): sort 50 past requests; continue if at least 15 fit 1–3 patterns",
+          "Shadow run (4 weeks): 10 cases through both routes; continue if the fast lane misses no serious issue",
+          "Pilot (8 weeks): two teams, one pattern; expand only if decision time halves and audits find no wrong entry",
+          "Expand: patterns for internal document summaries and code help, each with its own limits and approval",
+        ],
+      },
+      {
+        title: "What Still Needs Testing",
+        bullets: [
+          "User evidence: this is built from public sources only. The first step is to speak with 5 validators and 5 AI product owners.",
+          "Cause and effect: BCG's finding is a correlation across 26 banks.",
+          "Smaller banks may not have enough similar cases to pay back the setup.",
+        ],
+      },
+      {
+        title: "Sources",
+        links: [
+          {
+            label: "BCG: How Banking Is Adapting to AI Governance and Risk",
+            href: "https://www.bcg.com/publications/2026/ai-governance-banking-benchmark",
+          },
+          {
+            label: "BCG press release on the 26-bank benchmark",
+            href: "https://www.prnewswire.com/news-releases/operationalizing-ai-governance-gives-banks-an-advantage-in-scaling-ai-302938342.html",
+          },
+          {
+            label: "OCC Bulletin 2026-13: Model Risk Management, Revised Guidance",
+            href: "https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-13.html",
+          },
+          {
+            label: "KPMG: Revised Interagency Guidance",
+            href: "https://kpmg.com/us/en/articles/2026/model-risk-management-revised-interagency-guidance-reg-alert.html",
+          },
+          {
+            label: "Credo AI: Enterprise AI Governance Platform",
+            href: "https://www.credo.ai/lp/ai-governance-platform-services-test",
+          },
+          {
+            label: "IBM Community: Use-case approval workflows for generative AI",
+            href: "https://community.ibm.com/community/user/blogs/prasath-k/2025/07/29/use-case-approval-workflows-for-generative-ai",
+          },
+        ],
+      },
     ],
   },
   {
